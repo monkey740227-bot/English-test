@@ -1,6 +1,6 @@
 {
-  "name": "警專・學測 英文單字",
-  "short_name": "警專單字",
+  "name": "警專・學測 複習（英文＋國文）",
+  "short_name": "警專複習",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
