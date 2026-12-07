@@ -68,14 +68,14 @@ nav.tabs button svg{width:22px;height:22px}nav.tabs button.on{color:var(--accent
 .modal{background:var(--card);border-radius:14px;padding:18px;max-width:420px;width:100%}
 .qtext{font-size:17px}
 .subj{max-width:600px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 0;display:flex;gap:6px}
-.subj a{flex:1;text-align:center;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
+.subj a{flex:1;text-align:center;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .subj a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .subj+.wrap{padding-top:12px}
 details summary{cursor:pointer;list-style-position:outside}
 </style>
 </head>
 <body>
-<div class="subj"><a href="index.html">英文單字</a><a href="english-mock.html" class="on">英文模考</a><a href="chinese.html">國文</a></div>
+<div class="subj"><a href="index.html">英文單字</a><a href="english-mock.html" class="on">英文模考</a><a href="chinese.html">國文</a><a href="history-geo.html">史地</a></div>
 <div class="wrap" id="app"><div class="card center muted">載入中…</div></div>
 <nav class="tabs" id="tabs"><div class="in">
  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>今日</button>
