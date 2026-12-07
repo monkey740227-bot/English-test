@@ -191,6 +191,8 @@ const YRS=()=>[];
 function lastRec(kind,key){return S.past.filter(x=>(x.k||"past")===kind&&String(x.y)===String(key)).slice(-1)[0]}
 function vExam(){
   let h='<h1 style="margin-bottom:12px">史地模擬試卷</h1>';
+  for(const [ci,cs] of (D.custom||[]).entries()){const dn=cs.ids.filter(id=>S.p[id]).length;const ok=cs.ids.filter(id=>S.p[id]&&S.p[id].c>0).length;
+    h+='<div class="card" style="border:2px solid var(--accent)"><h2>🎯 '+esc(cs.t)+'（依你的錯題出的類似題）</h2><div class="small"><b>這次錯在哪裡：</b><ol style="margin:6px 0 0 18px;padding:0">'+cs.notes.map(n=>'<li style="margin-bottom:4px">'+esc(n)+'</li>').join("")+'</ol></div><div class="small muted mt2">已做 '+dn+' / '+cs.ids.length+' 題・答對過 '+ok+' 題</div><button class="btn mt" data-act="custom" data-i="'+ci+'">開始練習（'+cs.ids.length+' 題，答錯會再出）</button></div>'}
   h+='<div class="card"><h2>📝 模擬試卷（40 題，100 分）</h2><p class="muted small" style="margin-top:0">照警專格式：單選 30 題每題 2 分（歷史 15、地理 15）；多選 10 題每題 4 分，全對 4 分、錯 1 個選項 2 分、錯 2 個以上 0 分。題目全部自編。</p><div class="grid2">'+D.mock.map(m=>{const l=lastRec("mock",m.n);return'<button class="btn secondary" data-act="mock" data-n="'+m.n+'">第 '+m.n+' 回'+(l?'<span class="small muted">（'+l.score+'）</span>':'')+'</button>'}).join("")+'</div><button class="btn mt" data-act="mockrand">隨機組一份新卷（優先出沒做過的題）</button></div>';
   if(S.past.length)h+='<div class="card"><h2>考試紀錄</h2><div class="list">'+S.past.slice(-12).reverse().map(x=>'<div class="item"><div class="grow">'+(x.y==="R"?"隨機模擬卷":"模擬第 "+x.y+" 回")+'</div><div class="small muted">'+x.d+'</div><b>'+x.score+' / 100</b></div>').join("")+'</div></div>';
   return h}
