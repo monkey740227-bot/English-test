@@ -190,6 +190,8 @@ const YRS=()=>[];
 function lastRec(kind,key){return S.past.filter(x=>(x.k||"past")===kind&&String(x.y)===String(key)).slice(-1)[0]}
 function vExam(){
   let h='<h1 style="margin-bottom:12px">英文模擬試卷</h1>';
+  for(const [ci,cs] of (D.custom||[]).entries()){const dn=cs.ids.filter(id=>S.p[id]).length;const ok=cs.ids.filter(id=>S.p[id]&&S.p[id].c>0).length;
+    h+='<div class="card" style="border:2px solid var(--accent)"><h2>🎯 '+esc(cs.t)+'（依你的錯題出的類似題）</h2><div class="small"><b>這次錯在哪裡：</b><ol style="margin:6px 0 0 18px;padding:0">'+cs.notes.map(n=>'<li style="margin-bottom:4px">'+esc(n)+'</li>').join("")+'</ol></div><div class="small muted mt2">已做 '+dn+' / '+cs.ids.length+' 題・答對過 '+ok+' 題</div><button class="btn mt" data-act="custom" data-i="'+ci+'">開始練習（'+cs.ids.length+' 題，答錯會再出）</button></div>'}
   h+='<div class="card"><h2>📝 模擬試卷（40 題，每題 2.5 分）</h2><p class="muted small" style="margin-top:0">題型照警專第 45 期：字彙 10、片語 8、文法 8、句型 8、閱讀 6（2 篇）。難度在警專與學測之間，題目全部自編。</p><div class="grid2">'+D.mock.map(m=>{const l=lastRec("mock",m.n);return'<button class="btn secondary" data-act="mock" data-n="'+m.n+'">第 '+m.n+' 回'+(l?'<span class="small muted">（'+l.score+'）</span>':'')+'</button>'}).join("")+'</div><button class="btn mt" data-act="mockrand">隨機組一份新卷（自編題＋警專考古題混合）</button></div>';
   h+='<div class="card"><p class="muted small" style="margin:0">警專英文考古題整份練習在「英文單字」頁的「考古題」分頁。這裡的錯題加強也會從考古題挑類似題。</p></div>';
   if(S.past.length)h+='<div class="card"><h2>考試紀錄</h2><div class="list">'+S.past.slice(-12).reverse().map(x=>'<div class="item"><div class="grow">'+(x.y==="R"?"隨機模擬卷":"模擬第 "+x.y+" 回")+'</div><div class="small muted">'+x.d+'</div><b>'+x.score+' / 100</b></div>').join("")+'</div></div>';
@@ -302,6 +304,7 @@ $app.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");i
   else if(a==="paper"){const y=+b.dataset.y;startPaper("past",y,D.past.filter(q=>q.y===y).sort((x,z)=>x.n-z.n).map(q=>q.id),"警專第 "+y+" 期國文")}
   else if(a==="mock"){const m=D.mock[+b.dataset.n-1];startPaper("mock",m.n,m.ids,"模擬試卷第 "+m.n+" 回")}
   else if(a==="mockrand")randomMock();
+  else if(a==="custom"){const cs=D.custom[+b.dataset.i];startSes(cs.ids.slice(),cs.t,"custom")}
   else if(a==="fixpaper")startFix(paperWrongs(),EX.title+"錯題加強");
   else if(a==="fixses")startFix(SES.wrongs,SES.label+"錯題加強");
   else if(a==="wfix"){const all=Object.keys(S.p).filter(id=>inWB(id)&&QM[id]&&(WT==="all"||QM[id].c===WT)).sort((x,z)=>(S.p[z].n-S.p[z].c)-(S.p[x].n-S.p[x].c));startFix(all,"錯題本加強")}
